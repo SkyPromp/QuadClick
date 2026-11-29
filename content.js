@@ -42,6 +42,7 @@ function drawDebugDot(x, y){
     const default_settings = { // ! = ctrl, + = alt, !+ ctrl+alt, always ctrl+alt, never alt+ctrl
         line_thickness: 1,
         line_colour: '#ff0000',
+        scroll_speed: 20,
         top_left: 'h',
         top_right: 'l',
         bottom_left: 'j',
@@ -184,12 +185,12 @@ function drawDebugDot(x, y){
             });
         } else if (input === settings.scroll_down) {
             window.scrollBy({
-                top: 20,
+                top: settings.scroll_speed,
                 behavior: 'instant'
             });
         } else if (input === settings.scroll_up) {
             window.scrollBy({
-                top: -20,
+                top: -settings.scroll_speed,
                 behavior: 'instant'
             });
         } else return; // So the prevent default doesn't get triggered if nothing hits

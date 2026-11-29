@@ -16,6 +16,18 @@ line_colour_picker.addEventListener('change', (event) => {
     chrome.storage.sync.set({line_colour: event.target.value});
 });
 
+const scroll_speed = document.getElementById('scroll_speed');
+chrome.storage.sync.get(['scroll_speed'], (v => {
+    scroll_speed.value = v.scroll_speed ?? '20';
+    document.getElementById('label_scroll_speed').innerText = `Scroll speed (${v.scroll_speed ?? '20'})`;
+}));
+
+scroll_speed.addEventListener('change', (event) => {
+    chrome.storage.sync.set({scroll_speed: event.target.value});
+    document.getElementById('label_scroll_speed').innerText = `Scroll speed (${event.target.value})`;
+});
+
+
 const char_settings = {
     top_left: ['Top left', 'h'],
     top_right: ['Top right', 'l'],
