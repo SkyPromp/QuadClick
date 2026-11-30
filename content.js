@@ -39,6 +39,7 @@ function drawDebugDot(x, y){
     let x_offset, y_offset;
     let actions_stack = [];
     let elements_stack = [];
+    let bookmark = 0;
     const default_settings = { // ! = ctrl, + = alt, !+ ctrl+alt, always ctrl+alt, never alt+ctrl
         line_thickness: 1,
         line_colour: '#ff0000',
@@ -54,7 +55,9 @@ function drawDebugDot(x, y){
         scroll_down: '+j',
         scroll_up: '+k',
         activate_mode: '!m',
-        deactivate_mode: '!c'
+        deactivate_mode: '!c',
+        add_bookmark: 'm',
+        goto_bookmark: 'g'
     };
 
     let settings = {...default_settings};
@@ -191,6 +194,13 @@ function drawDebugDot(x, y){
         } else if (input === settings.scroll_up) {
             window.scrollBy({
                 top: -settings.scroll_speed,
+                behavior: 'instant'
+            });
+        } else if (input === settings.add_bookmark) {
+            bookmark = window.scrollY;
+        } else if (input === settings.goto_bookmark) {
+            window.scrollTo({
+                top: bookmark,
                 behavior: 'instant'
             });
         } else return; // So the prevent default doesn't get triggered if nothing hits

@@ -13,7 +13,26 @@ const default_settings = {
     scroll_down: '+j',
     scroll_up: '+k',
     activate_mode: '!m',
-    deactivate_mode: '!c'
+    deactivate_mode: '!c',
+    add_bookmark: 'm',
+    goto_bookmark: 'g'
+};
+
+const keybinding_titles = {
+    top_left: 'Top left',
+    top_right: 'Top right',
+    bottom_left: 'Bottom left',
+    bottom_right: 'Bottom right',
+    undo: 'Undo',
+    left_click: 'Left click',
+    page_down: 'Page down',
+    page_up: 'Page up',
+    scroll_down: 'Scroll down',
+    scroll_up: 'Scroll up',
+    activate_mode: 'Activate mode',
+    deactivate_mode: 'Deactivate mode',
+    add_bookmark: 'Add bookmark',
+    goto_bookmark: 'Go to bookmark'
 };
 
 const line_thickness = document.getElementById('line_thickness');
@@ -45,24 +64,10 @@ scroll_speed.addEventListener('change', (event) => {
     document.getElementById('label_scroll_speed').innerText = `Scroll speed (${event.target.value})`;
 });
 
-const char_settings = {
-    top_left: ['Top left', default_settings.top_left],
-    top_right: ['Top right', default_settings.top_right],
-    bottom_left: ['Bottom left', default_settings.bottom_left],
-    bottom_right: ['Bottom right', default_settings.bottom_right],
-    undo: ['Undo', default_settings.undo],
-    left_click: ['Left click', default_settings.left_click],
-    page_down: ['Page down', default_settings.page_down],
-    page_up: ['Page up', default_settings.page_up],
-    scroll_down: ['Scroll down', default_settings.scroll_down],
-    scroll_up: ['Scroll up', default_settings.scroll_up],
-    activate_mode: ['Activate mode', default_settings.activate_mode],
-    deactivate_mode: ['Deactivate mode', default_settings.deactivate_mode],
-};
-
 const toast = document.getElementById('toast');
 
-for (const [name, [title, char]] of Object.entries(char_settings)) {
+for (const [name, title] of Object.entries(keybinding_titles)) {
+    const char = default_settings[name];
     let el = document.createElement('div');
 
     el.innerHTML = `
@@ -76,7 +81,7 @@ for (const [name, [title, char]] of Object.entries(char_settings)) {
     chrome.storage.sync.get([name], (v => input.value = v[name] ?? char));
 
     el.addEventListener('change', (event) => {
-        if (!/^[!]?[+]?[^!+]$/.test(event.target.value)) {
+        if (!/^[!]?[+]?[^!+]$/.test(event.target.value) && event.target.value !== '') {
             toast.textContent = `Invalid key (${event.target.value})`
             toast.classList.remove('toast');
             void toast.offsetWidth;
@@ -93,11 +98,13 @@ for (const [name, [title, char]] of Object.entries(char_settings)) {
     document.getElementById('keybindings').appendChild(el);
 }
 
-document.getElementById('reset_settings').addEventListener('click', (event) =>
+document.getElementById('reset_settings').addEventListener('click', (_) =>
 {
     if (!confirm('Are you sure you want to reset your settings?')) return;
 
-    for (const [name, [title, char]] of Object.entries(char_settings)) {
+    for (const [name, _] of Object.entries(keybinding_titles)) {
+        const char = default_settings[name];
+
         chrome.storage.sync.set({[name]: char});
 
         const input = document.querySelector(`#${name}`);

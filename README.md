@@ -52,7 +52,9 @@ Or install it manually:
 ## Future plans
 - Improve css for the popup
 - Different split types than only 2x2?
-- Reset keybindings
 - Settings for scroll speed
 - Smooth scrolling?
 - Prevent duplicate keybindings
+- Add scrolling bookmarks history
+- Add setting to save bookmarks in between website visits
+- Esc when de-selecting something
